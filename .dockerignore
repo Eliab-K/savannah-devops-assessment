@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.gitignore
+__pycache__
+*.pyc
+.venv
+terraform
+monitoring
+docs
+tests
+database
