@@ -23,7 +23,7 @@ jobs:
       - name: Upload artifact to S3
         run: |
           zip -r app.zip . -x "*.git*"
-          aws s3 cp app.zip s3://savannah-devops-bucket-kisienya/artifacts/app.zip
+          aws s3 cp app.zip s3://savannah-devops-task4/artifacts/app.zip
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.0.0
