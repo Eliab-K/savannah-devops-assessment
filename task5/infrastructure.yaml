@@ -1,0 +1,114 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "Savannah DevOps Assessment - Task 5 Infrastructure as Code"
+
+Resources:
+
+  # 1. VPC
+  SavannahVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.0.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: savannah-task5-vpc
+
+  # 2. Internet Gateway
+  SavannahIGW:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: savannah-task5-igw
+
+  # 3. Attach IGW to VPC
+  AttachGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref SavannahVPC
+      InternetGatewayId: !Ref SavannahIGW
+
+  # 4. Subnet
+  SavannahSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref SavannahVPC
+      CidrBlock: 10.0.1.0/24
+      AvailabilityZone: eu-north-1a
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: savannah-task5-subnet
+
+  # 5. Route Table
+  SavannahRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref SavannahVPC
+      Tags:
+        - Key: Name
+          Value: savannah-task5-rt
+
+  # 6. Public Route
+  SavannahPublicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachGateway
+    Properties:
+      RouteTableId: !Ref SavannahRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref SavannahIGW
+
+  # 7. Associate Route Table with Subnet
+  SubnetRouteTableAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref SavannahSubnet
+      RouteTableId: !Ref SavannahRouteTable
+
+  # 8. Security Group
+  SavannahSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: "Allow SSH and HTTP"
+      VpcId: !Ref SavannahVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: savannah-task5-sg
+
+  # 9. EC2 Instance
+  SavannahEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-05b026c6eac63e77b
+      SubnetId: !Ref SavannahSubnet
+      SecurityGroupIds:
+        - !Ref SavannahSecurityGroup
+      Tags:
+        - Key: Name
+          Value: savannah-task5-ec2
+
+Outputs:
+  VPCId:
+    Description: "VPC ID"
+    Value: !Ref SavannahVPC
+  SubnetId:
+    Description: "Subnet ID"
+    Value: !Ref SavannahSubnet
+  InstanceId:
+    Description: "EC2 Instance ID"
+    Value: !Ref SavannahEC2Instance
+  SecurityGroupId:
+    Description: "Security Group ID"
+    Value: !Ref SavannahSecurityGroup
+
