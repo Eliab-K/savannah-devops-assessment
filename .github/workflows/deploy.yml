@@ -34,5 +34,6 @@ jobs:
           script: |
             cd /home/ec2-user/savannah-devops-assessment
             git pull origin main
+            echo "POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}" > .env
             docker compose down
             docker compose up -d --build
