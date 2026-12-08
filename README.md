@@ -37,9 +37,13 @@ d)	I then pushed the repository to GitHub for more organized tracking.
 
 ![git remote -v showing the GitHub origin](docs/screenshots/task1-git-remote.png)
 
-**Challenges:** My project folder already had empty directories from an earlier setup, so I ran `git log` to confirm there were no commits or remote before building in it.
+Challenges:
 
-**AI use:** Claude scaffolded the Flask app and schema. I read and ran the code, and I wrote the commit messages and chose the commit order.
+   I didn’t encounter any challenges at this point but one needs to be keen not to hardcode sensitive information such as passwords, API keys, access credentials, and other secrets in application code or configuration files. These should instead be managed securely using environment variables, GitHub Actions Secrets, and appropriate IAM permissions.
+
+AI Use:
+     I used AI to Scaffold the Flask application and also the initial database schema before designing what will fit my need and give me solutions.
+
 
 ## Task 2: Containerization with Docker
 **Built:**
