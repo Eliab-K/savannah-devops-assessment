@@ -46,10 +46,14 @@ AI Use:
 
 
 ## Task 2: Containerization with Docker
-**Built:**
-- A multi-stage `Dockerfile`: dependencies are installed in a builder stage, and the final `python:3.12-slim` image carries only the packages and `app/`, runs as a non-root user (UID 10001), declares `EXPOSE 8000`, and has a `HEALTHCHECK` on `/health`. It runs under Gunicorn with one worker and four threads, so the in-process Prometheus counters stay correct.
-- A `docker-compose.yml` with two services. `db` is `postgres:16-alpine` with a named volume, a `pg_isready` healthcheck, and the schema mounted into the init folder. `web` builds the Dockerfile, publishes port 8000, and waits for the database to be healthy. The database has no published port, so it is reachable only on the Compose network.
-- Compose refuses to start if `POSTGRES_PASSWORD` is empty.
+a)	I used Python base image to write Dockerfile for the Flask Application.
+b)	The container exposes port 5000.
+c)	I used Docker Compose to wire the web application and PostgreSQL together.
+d)	Established Volume for database persistence.
+e)	Dedicated Bridge Network for the containers to communicate effectively.
+
+This image below confirms the web server is live and running:
+
 
 **Check it:**
 ```bash
