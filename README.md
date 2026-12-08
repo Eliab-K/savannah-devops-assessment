@@ -330,6 +330,7 @@ The container list panel:
 
 ![Alert rule preview: all containers normal](docs/screenshots/task7-alert-preview.png)
 
+Notification to be forwarded to my email.
 ![Email contact point (not yet attached to the notification policy)](docs/screenshots/task7-contact-point.png)
 
 
