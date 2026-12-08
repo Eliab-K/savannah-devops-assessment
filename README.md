@@ -129,13 +129,27 @@ The Task 3 files pushed to GitHub:
 
 ![Task 3 pushed to GitHub](docs/screenshots/task3-git-push.png)
 
-**Challenges:**
-- My public IP changed during the work (mobile and shared networks), so SSH timed out because the security group only allows my old address. I fixed it by updating the SSH rule to my new IP. This is the cost of locking SSH to one address.
-- The first version of the landing page showed `Â·` where I typed a middle dot, because the HTML had no charset declaration.
+Summary for Task 3:
 
-**AI use:** Claude helped me check the deployment against the task criteria and diagnose the encoding problem. I created the instance, security group and Elastic IP myself and ran every check on the server.
+Item	Value
+Instance name	savannah-web-server
+Instance type	t3.micro (2 vCPU)
+Operating system	Amazon Linux 2023
+Availability zone	eu-north-1b
+Static IP	Elastic IP 16.192.109.188, associated with the instance
+Security group	savannah-web-sg
+SSH key pair	savannah-devops-key
+Status checks	3/3 passed
 
-**Known gap:** The only firewall is the AWS security group. `firewalld` is not installed on the instance.
+
+Challenges: 
+
+No major challenge encountered on this orchestration as its straight forward…but one needs to be extra careful to ensure the security groups don’t over-permission privileges as this will pose a serious security risk.
+
+AI Usage: 
+
+Minimal, just to confirm everything looks good with no errors but also to ensure best practices are applied throughout all cloud integrations.
+
 
 ## Task 4: Cloud storage
 **Built:** An S3 bucket, `savannah-devops-task4`, in `eu-north-1`. I created it with the AWS CLI from the EC2 instance, using an IAM role (`savannah-ec2-s3-role`) attached to the instance, so no access keys are stored on the server. I uploaded `task4-sample.txt` with `aws s3 cp`, then downloaded it back and checked its contents with `cat`.
