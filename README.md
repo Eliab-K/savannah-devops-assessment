@@ -152,9 +152,18 @@ Minimal, just to confirm everything looks good with no errors but also to ensure
 
 
 ## Task 4: Cloud storage
-**Built:** An S3 bucket, `savannah-devops-task4`, in `eu-north-1`. I created it with the AWS CLI from the EC2 instance, using an IAM role (`savannah-ec2-s3-role`) attached to the instance, so no access keys are stored on the server. I uploaded `task4-sample.txt` with `aws s3 cp`, then downloaded it back and checked its contents with `cat`.
+Cloud Storage and Networking. 
+I used Amazon S3 on AWS for cloud storage.
 
-**Check it:** The commands and output are in `task4/README.md` and in the screenshots.
+a)	Created an S3 bucket with versioning enabled.
+b)	Blocked all public access.
+c)	Created a bucket policy granting read access to the EC2 instance’s IAM  role only, thereby making good use of Principle of least privilege.
+d)	Uploaded a file to it using AWS CLI.
+e)	Retrieve the file using a pre-signed URL to demonstrate controlled access that’s private.
+
+
+S3 Bucket creation and private retrieval Successfully completed as shown below:
+
 
 **Evidence**
 
