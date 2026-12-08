@@ -187,11 +187,30 @@ a)	I wrote the bucket policy and IAM role trust document myself but AI assisted 
 
 
 ## Task 5: Infrastructure as code
-**Built:** A CloudFormation template, `task5/infrastructure.yaml`, deployed as stack `savannah-task5-stack`. It defines a VPC (`10.0.0.0/16`), an internet gateway and its attachment, one public subnet, a route table with a default route and its association, a security group, and a `t3.micro` Amazon Linux 2023 instance. Outputs list the VPC, subnet, security group and instance IDs.
+ I used AWS CloudFormation to define and deploy the Infrastructure as Code. I believe Its therefore more cost effective than Terraform as unused resources are automatically rolled back and sometimes discarded, thereby saving on long run costs.
 
-**Dependencies:** Most are implicit through `!Ref` (the subnet needs the VPC, the instance needs the subnet and security group). The route has an explicit `DependsOn: AttachGateway`, because the gateway must be attached before the route can be created.
+Template Provisions:
 
-**Check it:** The stack reached `CREATE_COMPLETE` and the instance is running.
+a)	VPC with Public and Private subnets across 2 Availability Zones.
+b)	An Internet Gateway and Route Table.
+c)	A Security Group with the same rules as Task 3.
+d)	EC2 instance referencing the security group and the subnet.
+e)	Elastic IP associated with the instance.
+
+
+
+
+
+
+
+
+
+
+
+
+
+I opted for cloud formation since it automatically rolls back unused resources meaning its better in Savings.
+
 
 **Evidence**
 
