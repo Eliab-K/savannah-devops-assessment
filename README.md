@@ -233,13 +233,21 @@ I had to restructure the networking section, add parameters and resolve the depe
 
 
 ## Task 6: CI/CD pipeline
-**Built:** I first installed Docker and Compose on the Task 3 instance (its user data only installed Nginx). Then a GitHub Actions workflow, `.github/workflows/deploy.yml`, that runs on every push to `main`:
-1. Checks out the code.
-2. Configures AWS credentials from GitHub Secrets.
-3. Zips the project and uploads it to S3 (`s3://savannah-devops-task4/artifacts/app.zip`).
-4. Connects to the Task 3 instance over SSH, pulls the latest code, writes the database password from a secret into `.env`, and runs `docker compose down` and `docker compose up -d --build`.
+I set up GitHub Actions pipeline.
 
-Secrets (AWS keys, SSH key, host, user) are stored as GitHub Actions secrets, not in the repository. After the pipeline ran, the app answered on the instance and `docker compose ps` showed both containers healthy.
+a)	It Runs On every Push to main.
+b)	It builds the Docker Image and runs the test suite.
+c)	Pushes the image to Amazon ECR.
+d)	SSHs into the EC2 instance and pulls the latest image, stopping and restarting the container via Docker Compose.
+
+Best practices:
+a)	Artifact are stored on S3 with versioning enabled.
+b)	Secrets (SSH keys, AWS Credentials) are stored in GitHub Action secrets- Not stored in the repository.
+
+
+
+Secrets and variables safely stored in secrets..as shown below:
+
 
 **Evidence**
 
