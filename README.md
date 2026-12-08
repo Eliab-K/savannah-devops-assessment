@@ -2,7 +2,7 @@
 
 **Candidate:** Eliab Kisienya Kuta
 **Repository:** https://github.com/Eliab-K/savannah-devops-assessment
-**Region used:** AWS `eu-north-1` (Stockholm)
+**Region used:** AWS `eu-north-1` (Stockholm).
 
 Overview:
    Thank you for the opportunity to undertake this assessment. I approached it as a practical opportunity to demonstrate my skills in cloud infrastructure, automation, CI/CD, and DevOps practices while solving real-world technical challenges.
