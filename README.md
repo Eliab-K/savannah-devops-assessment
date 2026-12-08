@@ -75,11 +75,16 @@ The app answering on `localhost:8000` (run on my Mac):
 
 ![App response on localhost:8000](docs/screenshots/task2-localhost-response.png)
 
-**Challenges:** The first build failed with `DeadlineExceeded` while loading metadata for `python:3.12-slim` from Docker Hub. I pulled the image separately and rebuilt. The `pip install` layer took about 255 seconds on my connection, and later builds reuse the cache.
+GitHub Link to task 2: github.com/Eliab-K/savannah-devops-assessment 
 
-**AI use:** Claude drafted the Dockerfile and Compose file. I ran the stack and verified the results. The one-worker choice and the separate liveness and readiness checks are decisions I can explain.
+Challenges:
 
-**Known limitation:** `schema.sql` only runs on an empty volume. A real schema change would need a migration tool.
+      This one honestly ran smoothly but lets say frequent changes in my laptop IP slowing me down a minute.
+
+AI Use:
+
+a)	AI provided the initial Python base image to write Dockerfile for the Flask Application.
+
 
 ## Task 3: Cloud infrastructure
 **Built:** One EC2 instance, `savannah-web-server` (`t3.micro`, Amazon Linux 2023, `eu-north-1b`), created in the console.
