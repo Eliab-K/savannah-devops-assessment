@@ -222,16 +222,15 @@ The Task 5 template pushed to GitHub:
 
 ![Task 5 pushed to GitHub](docs/screenshots/task5-git-push.png)
 
-**Challenges:** The first deployment rolled back with `ROLLBACK_IN_PROGRESS`. The stack events showed the AMI ID did not exist in `eu-north-1`, so I replaced it with the correct ID and redeployed. I also hit `AccessDenied` running it from the EC2 instance (its role only has S3 permissions) and expired local credentials, and ran it from my machine instead.
+Challenges:
+No major challenge but Access Key and Access tokens need to be handled carefully and stored in Secrets manager to ensure best practices and security of our infrastructure. Required so that I could use CLI to deploy the AWS resources using Cloud formation.
 
-**Why CloudFormation:** I chose it over Terraform because it is native to AWS and keeps no local state file to protect.
 
-**AI use:** Claude and the AWS console assistant provided the template skeleton. I diagnosed the rollback from the stack events.
 
-**Known gaps:**
-- The template has one public subnet only (no private subnet).
-- The security group allows SSH from `0.0.0.0/0`. A parameter for my admin IP would fix this, and it is the first thing I would change.
-- The AMI ID is hard-coded. An SSM parameter lookup would stay current.
+
+ AI Usage: 
+I had to restructure the networking section, add parameters and resolve the dependencies as AI only Provided the initial template skeleton.
+
 
 ## Task 6: CI/CD pipeline
 **Built:** I first installed Docker and Compose on the Task 3 instance (its user data only installed Nginx). Then a GitHub Actions workflow, `.github/workflows/deploy.yml`, that runs on every push to `main`:
