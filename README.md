@@ -332,14 +332,34 @@ The container list panel:
 
 ![Email contact point (not yet attached to the notification policy)](docs/screenshots/task7-contact-point.png)
 
-**Challenges:** The scrape job name has to match what Prometheus expects, or the dashboard panels show no data.
 
-**AI use:** I decided what to monitor and the thresholds. Claude helped draft the scrape configuration and the PromQL query.
+I set up the following Incidence Response Procedures.
 
-**Known gaps:**
-- I created an email contact point, but the default notification policy has no integration, so I still need to route alerts to the contact point and send a test notification.
-- Grafana (3000) and Prometheus (9090) are exposed to the internet. Prometheus has no authentication, so both should be limited to my IP or placed behind a proxy.
-- There are alerts for CPU only. A container-down alert and an HTTP availability check on `/health` would be the next two.
+a)	High CPU Alert
+
+1.	Acknowledge the alert in Grafana to suppress repeat notifications.
+2.	SSH into the EC2 instance.
+3.	Identify the offending container: docker stats -no-stream.
+4.	Check application logs: docker logs <container-name> --tail 100
+5.	If the container is in a crash loop, restart it: docker compose restart <service>
+6.	If the issue persists, scale down non-critical containers to free resources
+7.	Document the incident: time, affected container, root cause, resolution, and any follow-up action required.
+
+
+b)	Container Down
+
+1)	Check container status: docker compose ps
+2)	Review exit code and logs: docker logs <container-name>
+3)	Restart the service: docker compose up -d <service>
+4)	If the image is corrupt, re-pull: docker compose pull <service> && docker compose up -d <service>
+5)	Escalate if the database container is affected — do not restart without confirming data volume integrity first
+
+
+Challenges: 
+a)	Prometheus configuration required matching the job name exactly to what cAdvisor exposes. A mismatch meant metrics are collected but dashboard panels show no data.
+AI Usage:
+a)	I decided on what to monitor and integrated what thresholds made sense, but AI helped in drafting the Prometheus scrape configs block and Grafana alert rule PromQL query.
+
 
 ### Incident response procedures
 **High CPU alert**
