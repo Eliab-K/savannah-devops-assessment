@@ -25,14 +25,11 @@ This repo holds my submission. Each task below says what I built, how it can be 
 
 
 ## Task 1: Version control integration
-**Built:** A Flask notes API backed by PostgreSQL. Endpoints: `/` (info), `/health` (liveness, no database), `/ready` (checks the database, 503 if down), `/metrics` (Prometheus), `/notes` (list and create) and `/notes/<id>` (read and delete). One table, `notes`, defined in `database/schema.sql`.
+a)	Created Git repository for a simple web application. 
+b)	I Built the application with Python (Flask) backed by a PostgreSQL database. 
+c)	The Application exposes a basic REST API with a few end points. This enabled me to demonstrate a real service with real data.
+d)	I then pushed the repository to GitHub for more organized tracking. 
 
-**Repository and security:**
-- The database URL comes from the `DATABASE_URL` environment variable, built from a git-ignored `.env`. Only `.env.example` with a dummy password is committed. I checked this with `git check-ignore -v .env`.
-- `.gitignore` also excludes `*.pem` and Terraform state.
-- All SQL is parameterised, and `POST /notes` rejects a missing or oversized title with 400.
-- Pushes go over HTTPS using the GitHub CLI credential helper.
-- The history is made of small commits (conventional-commit style). The ignore rules went in first, so nothing sensitive could enter later.
 
 **Evidence**
 
