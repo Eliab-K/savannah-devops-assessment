@@ -326,7 +326,15 @@ The container list panel:
 
 ![Containers info panel](docs/screenshots/task7-containers-info.png)
 
+C) Alerting:
+
+   1) Alert rule created: High Container CPU.
+   2) Fires when CPU exceeds 80%.
+
 ![Alert rule query and 80% condition](docs/screenshots/task7-alert-rule.png)
+
+   3) Evaluates every 1 minute.
+   4) Pending period: 2 minutes.
 
 ![Alert rule preview: all containers normal](docs/screenshots/task7-alert-preview.png)
 
