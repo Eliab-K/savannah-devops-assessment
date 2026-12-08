@@ -288,9 +288,15 @@ a)	I wrote the deployment step but used AI to scp...to copy files directly, whic
 
 
 ## Task 7: SRE, monitoring and alerting
-**Built:** Prometheus, Grafana and cAdvisor added to the same Compose stack. Prometheus scrapes cAdvisor every 15 seconds, Grafana uses Prometheus as its data source, and I imported the cAdvisor dashboard (ID 14282), which shows CPU, memory and network for all five containers.
+I deployed Prometheus and Grafana as containers within the same Docker Compose stack, alongside cAdvisor for container-level metrics collection.
 
-**Alert:** A Grafana rule, "High Container CPU", with the query `sum(rate(container_cpu_usage_seconds_total{job="cadvisor"}[2m])) by (name) * 100`. It fires when a container is above 80%, evaluated every minute with a 2-minute pending period. I chose CPU first because a CPU-bound container is the earliest visible sign of trouble on a small instance.
+a)	Prometheus scrapes cAdvisor every 15 sec.
+b)	Grafana is configured with Prometheus as its data source.
+c)	I imported cAdvisor dashboard which provides CPU.memory,network and container info panels out of the box.
+d)	I created custom alert rile in Grafana: Linked it to my private email, Kaykutah24@gmail.com. It alerts me when any container’s CPU usage exceeds 80% for more than 2 minutes, evaluated every 1 minute.
+
+5 Containers looking healthy and good.
+
 
 **Evidence**
 
