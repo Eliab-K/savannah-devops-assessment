@@ -87,14 +87,17 @@ a)	AI provided the initial Python base image to write Dockerfile for the Flask A
 
 
 ## Task 3: Cloud infrastructure
-**Built:** One EC2 instance, `savannah-web-server` (`t3.micro`, Amazon Linux 2023, `eu-north-1b`), created in the console.
-- **Static IP:** Elastic IP `16.192.109.188`, associated with the instance.
-- **SSH:** key pair `savannah-devops-key`, login as `ec2-user`.
-- **Security group `savannah-web-sg`:** port 22 from my admin IP only (a `/32`) and port 80 from anywhere. Outbound is the default allow-all.
-- **User data:** a bash script run by cloud-init on first boot updates packages, installs Nginx, writes a custom landing page and enables Nginx at boot. I confirmed what ran by reading `/var/lib/cloud/instance/user-data.txt` on the server. The script is in `task3/user-data.sh`.
-- IMDSv2 is required on the instance.
+    I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
 
-**Check it:** `http://16.192.109.188` serves the landing page, and `curl -I` returns `200 OK` from Nginx.
+ The instance was configured with:
+
+a)	An elastic IP for static public address.
+b)	A security group allowing SSH (Port 22) from my IP. HTTP (port 80).
+c)	Configured and enabled Nginx service.
+
+
+EC2 Instances as shown below:
+
 
 **Evidence**
 
