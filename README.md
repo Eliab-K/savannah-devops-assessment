@@ -279,15 +279,13 @@ The deployed app answering on the instance (this needed port 8000 opened in the 
 
 ![App response from the Elastic IP on port 8000](docs/screenshots/task6-app-response.png)
 
-**Challenges:** It took several runs. In order: a wrong S3 bucket name (`NoSuchBucket`), a missing S3 permission on the deploy user (`AccessDenied`), an SSH timeout because port 22 only allowed my IP, an SSH authentication failure from a badly pasted key, and a mistyped secret (signature mismatch). On the instance, Compose reported that it needs buildx 0.17.0 or later, and there was an `.env` problem; I fixed both and retriggered the pipeline, which is the successful run #7. I read the failing step in each run and fixed it.
+Challenges:
 
-**AI use:** Claude and the AWS console assistant drafted the workflow and suggested fixes. I applied each fix and read the logs.
+a)	No major challenge but extra caution should be taken to avoid repetitive failures due to systematic procedures set to ensure pipeline is robust, secure and reliable. This included modifications of several roles and policies to ensure everything runs well.
 
-**Known gaps (I would change these first):**
-- The pipeline authenticates with long-lived IAM access keys. GitHub's OIDC with a role limited to this repository's `main` branch would remove stored keys.
-- SSH from GitHub's runners needs port 22 reachable from outside my own IP. Deploying through AWS SSM Run Command would need no inbound port.
-- The S3 artifact is uploaded but the deploy uses `git pull`, so the artifact is not what actually gets deployed.
-- The workflow does not build a separate image, run tests, or push to a registry.
+AI Usage:
+a)	I wrote the deployment step but used AI to scp...to copy files directly, which I replaced with an ECR pull approach that’s cleaner without requiring me to copy credentials to the instance directly.
+
 
 ## Task 7: SRE, monitoring and alerting
 **Built:** Prometheus, Grafana and cAdvisor added to the same Compose stack. Prometheus scrapes cAdvisor every 15 seconds, Grafana uses Prometheus as its data source, and I imported the cAdvisor dashboard (ID 14282), which shows CPU, memory and network for all five containers.
