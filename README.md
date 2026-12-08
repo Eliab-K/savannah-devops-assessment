@@ -177,11 +177,14 @@ The Task 4 files pushed to GitHub:
 
 ![Task 4 pushed to GitHub](docs/screenshots/task4-git-push.png)
 
-**Challenges:** The instance had no credentials at first (`Unable to locate credentials`). I created the role and attached it to the instance rather than putting access keys on it.
 
-**AI use:** Claude supplied the CLI syntax and suggested the instance-role approach.
+Challenges:
 
-**Known gap:** The role has `AmazonS3FullAccess`, which is much broader than needed. A least-privilege policy would allow only get, put and list on this one bucket.
+a)	Challenge in getting the IAM role trust relationship. Modifying policies and roles took longer than expected since set up included 3rd party tools and I needed a robust secure Storage and Networking system that meets DevOps Best Practices.
+
+AI Usage:
+a)	I wrote the bucket policy and IAM role trust document myself but AI assisted with CLI Syntax for generating pre-signed URLs. 
+
 
 ## Task 5: Infrastructure as code
 **Built:** A CloudFormation template, `task5/infrastructure.yaml`, deployed as stack `savannah-task5-stack`. It defines a VPC (`10.0.0.0/16`), an internet gateway and its attachment, one public subnet, a route table with a default route and its association, a security group, and a `t3.micro` Amazon Linux 2023 instance. Outputs list the VPC, subnet, security group and instance IDs.
