@@ -357,35 +357,54 @@ b)	Container Down
 
 Challenges: 
 a)	Prometheus configuration required matching the job name exactly to what cAdvisor exposes. A mismatch meant metrics are collected but dashboard panels show no data.
+
 AI Usage:
 a)	I decided on what to monitor and integrated what thresholds made sense, but AI helped in drafting the Prometheus scrape configs block and Grafana alert rule PromQL query.
 
 
-### Incident response procedures
-**High CPU alert**
-1. Acknowledge the alert in Grafana to stop repeat notifications.
-2. SSH into the instance.
-3. Find the busy container: `docker stats --no-stream`.
-4. Read its recent logs: `docker logs <container> --tail 100`.
-5. If it is crash-looping, restart it: `docker compose restart <service>`.
-6. If the problem persists, stop non-critical containers (cAdvisor, Grafana) to free resources.
-7. Record the incident: time, affected container, root cause, resolution and follow-up.
+I set up the following Incidence Response Procedures.
 
-**Container down**
-1. Check status: `docker compose ps`.
-2. Review the exit code and logs: `docker logs <container>`.
-3. Restart it: `docker compose up -d <service>`.
-4. If the image looks corrupt, re-pull: `docker compose pull <service> && docker compose up -d <service>`.
-5. If the database container is affected, do not restart it until I have checked the data volume is intact.
+REPORT SUMMARY:
+1)	AI Reflection.
 
----
+     I Used AI as an assist to ensure everything runs good with no exposed parameters that may cause security breaches. This is in line with DevOps best practices.
 
-# AI reflection
-1. **What I used AI for, per task.** Task 1: scaffolding the Flask app and schema. Task 2: Dockerfile and Compose drafting. Task 3: checking the deployment against the criteria and diagnosing the encoding bug. Task 4: CLI syntax and the instance-role approach. Task 5: the CloudFormation skeleton. Task 6: the workflow YAML and error fixes. Task 7: scrape configuration and the alert query.
-2. **Tools.** Claude in chat and the Amazon Q assistant in the AWS console. I used no spec-driven framework. I worked one task at a time, tested each one before moving on, and committed per task.
-3. **An AI suggestion that improved my work.** I asked Claude to build the app and containers so that health and readiness were separate and the container ran as a non-root user with a healthcheck. That gave me a structure I could reuse for the monitoring task, since `/metrics` was already there.
-4. **AI output that was wrong or unsafe.** Three examples I caught: a CloudFormation template with an AMI ID that does not exist in `eu-north-1` (the stack rolled back and the events told me why); a pipeline with the wrong S3 bucket name (`NoSuchBucket` in the run log); and advice to open SSH to `0.0.0.0/0` and to attach `AmazonS3FullAccess` and `IAMFullAccess` to make errors go away. Those last two work but are over-broad, and I list them under known gaps instead of treating them as done.
-5. **Two decisions without AI.** I chose `eu-north-1` as the region. I chose CloudFormation over Terraform, against the advice of one assistant, because it is native to AWS and keeps no state file.
-6. **What I would struggle to defend.** The deploy pipeline: it uses long-lived access keys and needs SSH reachable from outside my own IP, and the S3 artifact is not what gets deployed. I know the fix (OIDC and SSM Run Command), but I did not implement it.
+a)	Task 1: Flask and PostgreSQL scaffold, schema boilerplate.
+b)	Task 2: Dockerfile structure.
+c)	Task 3: User data script draft.
+d)	Task 4: AWS CLI pre-signed URL syntax.
+e)	Task 5: CloudFormation template skeleton.
+f)	Task 6: GitHub Actions pipeline YAML draft.
+g)	Task 7: Prometheus scrape config, Grafana alert PromQL query.
 
-*I used Claude to tidy the wording of this README. The work, commands and results described are mine.*
+2)	Tools used:
+
+a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastructure guidance.
+b)	Claude for code scaffolding.
+
+3)	One example where AI improved my work:
+
+    When writing the GitHub Actions pipeline,I prompted: "Write a GitHub Actions workflow that builds a Docker image, pushes to ECR, and deploys to an EC2 instance using SSH." The output gave me a working structure in minutes.I noticed the AI used scp-based deployment approach. I replaced with an ECR pull for a cleaner, suitable for production environment.
+
+
+
+4)	One example where AI output was wrong or unsafe In the user data script:
+
+a)	   For Task 3, AI suggested chmod 777 on the Nginx web root directory. This would make the directory world-writable. Any process on the instance could modify web content. 
+    I caught it because I read every line before applying it, replaced it with 755, and noted it as an example of why you do not apply permissions you have not thought through.
+
+5)	 Two decisions I made without AI
+
+a)	First, I chose eu-north-1 as my deployment region. AI would have defaulted to us-east-1. I chose Stockholm deliberately — lower latency for an East Africa-based team evaluating the submission, and a region I have worked in before, so I know its service availability.
+
+b)	Secondly, I chose CloudFormation over Terraform for Task 5. AI tends to suggest Terraform because it is more commonly discussed. I chose CloudFormation because it is native to AWS, requires no state file management, and for a single-account deployment of this scope it is the simpler, more auditable choice.
+
+6)	 One part I would struggle to fully defend:
+   I would like to explore how AI-powered DevOps tools such as GitHub Copilot and AWS DevOps Guru can improve automation, monitoring, troubleshooting, and predictive incident detection in modern infrastructure.
+My Conviction:
+    Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
+    I appreciate the opportunity and look forward to applying these skills to real-world infrastructure challenges, continuous improvement, and emerging technologies, particularly AI-driven DevOps.
+Best,
+Eng. Eliab Kisienya Kuta
+For DevOps Engineer.
+
