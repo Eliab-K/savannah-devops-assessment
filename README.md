@@ -476,22 +476,25 @@ a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastr
 b)	Claude for code scaffolding.
 
 3)	One example where AI improved my work:
+
+   
 When writing the GitHub Actions pipeline,I prompted: "Write a GitHub Actions workflow that builds a Docker image, pushes to ECR,  and deploys to an EC2 instance using SSH." The output gave me a working structure in minutes.I noticed the AI used scp-based deployment approach. I replaced with an ECR pull for a cleaner, suitable for production environment.
 
 
 
-6)	One example where AI output was wrong or unsafe In the user data script:
+4)	One example where AI output was wrong or unsafe In the user data script:
 
 For Task 3, AI suggested chmod 777 on the Nginx web root directory. This would make the directory world-writable. Any process on  the instance could modify web content. 
     I caught it because I read every line before applying it, replaced it with 755, and noted it as an example of why you do not apply permissions you have not thought through.
 
-5)	 Two decisions I made without AI
+5)	 Two decisions I made without AI:
 
 a)	First, I chose eu-north-1 as my deployment region. AI would have defaulted to us-east-1. I chose Stockholm deliberately — lower latency for an East Africa-based team evaluating the submission, and a region I have worked in before, so I know its service availability.
 
 b)	Secondly, I chose CloudFormation over Terraform for Task 5. AI tends to suggest Terraform because it is more commonly discussed. I chose CloudFormation because it is native to AWS, requires no state file management, and for a single-account deployment of this scope it is the simpler, more auditable choice.
 
 6)	 One part I would struggle to fully defend:
+
    I would like to explore how AI-powered DevOps tools such as GitHub Copilot and AWS DevOps Guru can improve automation, monitoring, troubleshooting, and predictive incident detection in modern infrastructure.
 My Conviction:
     Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
