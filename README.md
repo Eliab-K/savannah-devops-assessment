@@ -1,7 +1,9 @@
 # DevOps Engineer Take-Home Assessment: Savannah Informatics
 
 **Candidate:** Eliab Kisienya Kuta
+
 **Repository:** https://github.com/Eliab-K/savannah-devops-assessment
+
 **Region used:** AWS eu-north-1 (Stockholm).
 
 Overview:
