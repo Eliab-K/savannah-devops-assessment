@@ -35,6 +35,7 @@ d)	I then pushed the repository to GitHub for more organized tracking.
 
 ![GitHub repository with the project files and commit history](docs/screenshots/task1-github-repo.png)
 
+Repo linked to GitHub.
 ![git remote -v showing the GitHub origin](docs/screenshots/task1-git-remote.png)
 
 Challenges:
