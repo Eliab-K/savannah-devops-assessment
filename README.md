@@ -52,9 +52,13 @@ Containerization with Docker:
 
 
 a)	I used Python base image to write Dockerfile for the Flask Application.
+
 b)	The container exposes port 5000.
+
 c)	I used Docker Compose to wire the web application and PostgreSQL together.
+
 d)	Established Volume for database persistence.
+
 e)	Dedicated Bridge Network for the containers to communicate effectively.
 
 This image below confirms the web server is live and running:
