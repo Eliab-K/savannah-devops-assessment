@@ -473,7 +473,6 @@ REPORT SUMMARY:
 
 a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastructure guidance.
 
-b)	Claude for code scaffolding.
 
 3)	One example where AI improved my work:
 
