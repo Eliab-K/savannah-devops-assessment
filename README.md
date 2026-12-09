@@ -476,14 +476,13 @@ a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastr
 b)	Claude for code scaffolding.
 
 3)	One example where AI improved my work:
-
-    When writing the GitHub Actions pipeline,I prompted: "Write a GitHub Actions workflow that builds a Docker image, pushes to ECR, and deploys to an EC2 instance using SSH." The output gave me a working structure in minutes.I noticed the AI used scp-based deployment approach. I replaced with an ECR pull for a cleaner, suitable for production environment.
-
+When writing the GitHub Actions pipeline,I prompted: "Write a GitHub Actions workflow that builds a Docker image, pushes to ECR,  and deploys to an EC2 instance using SSH." The output gave me a working structure in minutes.I noticed the AI used scp-based deployment approach. I replaced with an ECR pull for a cleaner, suitable for production environment.
 
 
-4)	One example where AI output was wrong or unsafe In the user data script:
 
-a)	   For Task 3, AI suggested chmod 777 on the Nginx web root directory. This would make the directory world-writable. Any process on the instance could modify web content. 
+6)	One example where AI output was wrong or unsafe In the user data script:
+
+For Task 3, AI suggested chmod 777 on the Nginx web root directory. This would make the directory world-writable. Any process on  the instance could modify web content. 
     I caught it because I read every line before applying it, replaced it with 755, and noted it as an example of why you do not apply permissions you have not thought through.
 
 5)	 Two decisions I made without AI
