@@ -276,7 +276,8 @@ AI Usage:
 I had to restructure the networking section, add parameters and resolve the dependencies as AI only Provided the initial template skeleton.
 
 
-Task 6: 
+
+## Task 6:
 
 CI/CD pipeline
 
