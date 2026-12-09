@@ -148,8 +148,12 @@ AI Usage:
 Minimal, just to confirm everything looks good with no errors but also to ensure best practices are applied throughout all cloud integrations.
 
 
-Task 4: Cloud storage:
+Task 4: 
+
+
 Cloud Storage and Networking. 
+
+
 I used Amazon S3 on AWS for cloud storage.
 
 a)	Created an S3 bucket with versioning enabled.
