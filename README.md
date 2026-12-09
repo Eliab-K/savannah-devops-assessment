@@ -478,7 +478,11 @@ b)	Claude for code scaffolding.
 3)	One example where AI improved my work:
 
    
-When writing the GitHub Actions pipeline,I prompted: "Write a GitHub Actions workflow that builds a Docker image, pushes to ECR,  and deploys to an EC2 instance using SSH." The output gave me a working structure in minutes.I noticed the AI used scp-based deployment approach. I replaced with an ECR pull for a cleaner, suitable for production environment.
+During Task 7, I used AI to help write the Prometheus configuration for collecting container metrics from cAdvisor.
+
+It helped me structure the configuration correctly and identify the required scrape settings.
+
+I then tested the configuration and corrected a job-name mismatch that initially prevented the Grafana dashboard from displaying metrics.
 
 
 
