@@ -34,7 +34,7 @@ Version control integration:
 
 a)	Created Git repository for a simple web application. 
 
-b)	I Built the application with Python (Flask) backed by a PostgreSQL database. 
+b)	I built the application with Python (Flask) backed by a PostgreSQL database. 
 
 c)	The Application exposes a basic REST API with a few end points. This enabled me to demonstrate a real service with real data.
 
@@ -83,7 +83,7 @@ Browser open at http://16.192.109.188 showing the landing page
 
 Both containers report healthy, and a note created through the API is stored in Postgres and read back.
 
-Attached below is docker Compose.yml:
+Attached below is docker-Compose.yml:
 
 ![docker-compose.yml](docs/screenshots/task2-compose-file.png)
 
@@ -117,7 +117,7 @@ a)	AI provided the initial Python base image to write Dockerfile for the Flask A
 
 Cloud infrastructure:
 
- I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
+ I deployed an EC2 instance on AWS in eu-north-1 (Stockholm) running Amazon Linux 2023.
  The instance was configured with:
 
 a)	An elastic IP for static public address.
@@ -252,7 +252,7 @@ e)	Elastic IP associated with the instance.
 
 
 
-CloudFormation stack status and out put:
+CloudFormation stack status and output:
 
 ![CloudFormation stack status and outputs](docs/screenshots/task5-stack-outputs.png)
 
@@ -266,7 +266,7 @@ The Task 5 template pushed to GitHub:
 
 Challenges:
 
-No major challenge but Access Key and Access tokens need to be handled carefully and stored in Secrets manager to ensure best practices and security of our infrastructure. Required so that I could use CLI to deploy the AWS resources using Cloud formation.
+No major challenge but Access Key and Access tokens need to be handled carefully and stored in Secrets manager to ensure best practices and security of our infrastructure. Required so that I could use CLI to deploy the AWS resources using CloudFormation.
 
 
 AI Usage: 
@@ -347,7 +347,7 @@ SRE, monitoring and alerting:
 
 I deployed Prometheus and Grafana as containers within the same Docker Compose stack, alongside cAdvisor for container-level metrics collection.
 
-a)	Prometheus scrapes cAdvisor every 15 sec.
+a)	Prometheus scrapes cAdvisor every 15 seconds.
 
 b)	Grafana is configured with Prometheus as its data source.
 
@@ -551,7 +551,7 @@ The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
 
 
 
-3.**Hypervisor and Resource Allocation Evidence:**
+3. **Hypervisor and Resource Allocation Evidence:**
 
 The following screenshot shows the Colima VM configuration and the allocated resources.
 
@@ -560,7 +560,7 @@ The following screenshot shows the Colima VM configuration and the allocated res
 
 ## CONCLUSION
 
-I Successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
+I successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
 
 This project demonstrates my ability to provision infrastructure, automate deployments, implement monitoring, troubleshoot technical issues and apply security best practices across the delivery lifecycle.
 
