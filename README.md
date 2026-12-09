@@ -479,9 +479,7 @@ b)	Claude for code scaffolding.
 
    
 During Task 7, I used AI to help write the Prometheus configuration for collecting container metrics from cAdvisor.
-
 It helped me structure the configuration correctly and identify the required scrape settings.
-
 I then tested the configuration and corrected a job-name mismatch that initially prevented the Grafana dashboard from displaying metrics.
 
 
