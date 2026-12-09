@@ -42,8 +42,8 @@ d)	I then pushed the repository to GitHub for more organized tracking.
 
 
 
-Check out Git Commit history below:
 
+Check out Git Commit history below:
 ![GitHub repository with the project files and commit history](docs/screenshots/task1-github-repo.png)
 
 Repo linked to GitHub.
