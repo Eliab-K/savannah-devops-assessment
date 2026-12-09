@@ -46,7 +46,11 @@ AI Use:
      I used AI to Scaffold the Flask application and also the initial database schema before designing what will fit my need and give me solutions.
 
 
-Task 2: Containerization with Docker
+Task 2:
+
+Containerization with Docker:
+
+
 a)	I used Python base image to write Dockerfile for the Flask Application.
 b)	The container exposes port 5000.
 c)	I used Docker Compose to wire the web application and PostgreSQL together.
