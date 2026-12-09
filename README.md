@@ -56,7 +56,8 @@ e)	Dedicated Bridge Network for the containers to communicate effectively.
 This image below confirms the web server is live and running:
 
 
-**Check it:**
+Browser open at http://16.192.109.188 showing the landing page
+Check it:
 ```bash
 cp .env.example .env     # set POSTGRES_PASSWORD
 docker compose up -d --build
