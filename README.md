@@ -165,9 +165,6 @@ e)	Retrieve the file using a pre-signed URL to demonstrate controlled access tha
 
 
 S3 Bucket creation and private retrieval Successfully completed as shown below:
-
-
-S3 Bucket creation and private retrieval Successfully completed as shown below:
 ![S3 bucket with the uploaded object](docs/screenshots/task4-s3-bucket.png)
 
 File Successfully retrieved using pre-signed URL to demonstrate controlled access that’s private as shown below:
@@ -187,7 +184,7 @@ AI Usage:
 a)	I wrote the bucket policy and IAM role trust document myself but AI assisted with CLI Syntax for generating pre-signed URLs. 
 
 
-## Task 5: Infrastructure as code
+Task 5: Infrastructure as code
  I used AWS CloudFormation to define and deploy the Infrastructure as Code. I believe Its therefore more cost effective than Terraform as unused resources are automatically rolled back and sometimes discarded, thereby saving on long run costs.
 
 Template Provisions:
@@ -199,41 +196,27 @@ d)	EC2 instance referencing the security group and the subnet.
 e)	Elastic IP associated with the instance.
 
 
-
-
-
-
-
-
-
-
-
-
-
 I opted for cloud formation since it automatically rolls back unused resources meaning its better in Savings.
 
 
-**Evidence**
-
+CloudFormation stack status and out put:
 ![CloudFormation stack status and outputs](docs/screenshots/task5-stack-outputs.png)
 
+Instance created by the stack:
 ![Instance created by the stack, running](docs/screenshots/task5-instance-running.png)
 
 The Task 5 template pushed to GitHub:
-
 ![Task 5 pushed to GitHub](docs/screenshots/task5-git-push.png)
 
 Challenges:
 No major challenge but Access Key and Access tokens need to be handled carefully and stored in Secrets manager to ensure best practices and security of our infrastructure. Required so that I could use CLI to deploy the AWS resources using Cloud formation.
 
 
-
-
  AI Usage: 
 I had to restructure the networking section, add parameters and resolve the dependencies as AI only Provided the initial template skeleton.
 
 
-## Task 6: CI/CD pipeline
+Task 6: CI/CD pipeline
 I set up GitHub Actions pipeline.
 
 a)	It Runs On every Push to main.
@@ -250,30 +233,27 @@ b)	Secrets (SSH keys, AWS Credentials) are stored in GitHub Action secrets- Not 
 Secrets and variables safely stored in secrets..as shown below:
 
 
-**Evidence**
+Best Practices:
 
 Secrets are stored as GitHub Actions secrets (names only are visible):
-
 ![GitHub Actions secrets](docs/screenshots/task6-github-secrets.png)
 
 The workflow file:
-
 ![deploy.yml](docs/screenshots/task6-deploy-workflow.png)
 
 A successful run (#7):
-
 ![Successful pipeline run](docs/screenshots/task6-pipeline-success.png)
 
 Docker on the instance, and the stack started by the pipeline:
-
 ![Docker running on the EC2 instance](docs/screenshots/task6-docker-on-instance.png)
 
+docker compose up:
 ![docker compose up result](docs/screenshots/task6-compose-up.png)
 
+Docker compose ps on the instance:
 ![docker compose ps on the instance](docs/screenshots/task6-compose-ps.png)
 
 Same check, larger view:
-
 ![docker compose ps on the instance, larger view](docs/screenshots/task6-compose-ps-large.png)
 
 The deployed app answering on the instance (this needed port 8000 opened in the security group):
@@ -299,7 +279,7 @@ d)	I created custom alert rile in Grafana: Linked it to my private email, Kaykut
 5 Containers looking healthy and good.
 
 
-**Evidence**
+All 5 containers up on the instance:
 
 ![All five containers up on the instance](docs/screenshots/task7-compose-ps.png)
 
@@ -307,14 +287,19 @@ The stack starting, with the monitoring images pulled and built:
 
 ![docker compose up with Prometheus, Grafana and cAdvisor](docs/screenshots/task7-compose-up.png)
 
+
+Prometheus targets: cAdvisor and Prometheus both up:
 ![Prometheus targets: cAdvisor and Prometheus both UP](docs/screenshots/task7-prometheus-targets.png)
 
+Grafana reachable on port 3000:
 ![Grafana reachable on port 3000](docs/screenshots/task7-grafana-login.png)
 
+Grafana data source pointing at prometheus:
 ![Grafana data source pointing at Prometheus](docs/screenshots/task7-grafana-datasource.png)
 
 The data source test:
 
+Frafana successfully queried the prometheus API:
 ![Grafana: successfully queried the Prometheus API](docs/screenshots/task7-prometheus-query-ok.png)
 
 Importing the cAdvisor dashboard:
@@ -414,6 +399,7 @@ b)	Secondly, I chose CloudFormation over Terraform for Task 5. AI tends to sugge
 My Conviction:
     Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
     I appreciate the opportunity and look forward to applying these skills to real-world infrastructure challenges, continuous improvement, and emerging technologies, particularly AI-driven DevOps.
+  	 
 Best,
 Eng. Eliab Kisienya Kuta
 For DevOps Engineer.
