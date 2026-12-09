@@ -112,7 +112,10 @@ AI Use:
 a)	AI provided the initial Python base image to write Dockerfile for the Flask Application.
 
 
-Task 3: Cloud infrastructure:
+
+## Task 3:
+
+Cloud infrastructure:
 
  I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
  The instance was configured with:
