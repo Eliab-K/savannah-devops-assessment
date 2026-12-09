@@ -5,6 +5,7 @@
 **Region used:** AWS eu-north-1 (Stockholm).
 
 Overview:
+
    Thank you for the opportunity to undertake this assessment. I approached it as a practical opportunity to demonstrate my skills in cloud infrastructure, automation, CI/CD, and DevOps practices while solving real-world technical challenges.
     I also used the exercise to learn, explore new tools, and strengthen my understanding of modern infrastructure management. I look forward to walking you through my implementation and the decisions I made along the way.
 
