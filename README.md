@@ -467,8 +467,6 @@ AI Usage:
 a)	I decided on what to monitor and integrated what thresholds made sense, but AI helped in drafting the Prometheus scrape configs block and Grafana alert rule PromQL query.
 
 
-I set up the following Incidence Response Procedures.
-
 REPORT SUMMARY:
 
 1)	AI Reflection.
