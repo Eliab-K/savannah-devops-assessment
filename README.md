@@ -411,26 +411,51 @@ Notification to be forwarded to my email.
 ![Email contact point (not yet attached to the notification policy)](docs/screenshots/task7-contact-point.png)
 
 
-I set up the following Incidence Response Procedures.
+I set up the following Incident Response Procedures.
 
-a)	High CPU Alert
+### Incident Response Procedures
 
-1.	Acknowledge the alert in Grafana to suppress repeat notifications.
-2.	SSH into the EC2 instance.
-3.	Identify the offending container: docker stats -no-stream.
-4.	Check application logs: docker logs <container-name> --tail 100
-5.	If the container is in a crash loop, restart it: docker compose restart <service>
-6.	If the issue persists, scale down non-critical containers to free resources
-7.	Document the incident: time, affected container, root cause, resolution, and any follow-up action required.
+**A. High CPU Alert**
 
+1. Acknowledge and investigate the alert in Grafana.
+   
+3. SSH into the EC2 instance.
+   
+5. Identify the affected container:
 
-b)	Container Down
+   `docker stats --no-stream'
 
-1)	Check container status: docker compose ps
-2)	Review exit code and logs: docker logs <container-name>
-3)	Restart the service: docker compose up -d <service>
-4)	If the image is corrupt, re-pull: docker compose pull <service> && docker compose up -d <service>
-5)	Escalate if the database container is affected — do not restart without confirming data volume integrity first
+6. Review application logs:
+
+   `docker logs <container-name> --tail 100'
+
+7. If the container is unresponsive, restart the affected service:
+
+   `docker compose restart <service>'
+
+8. If the issue persists, investigate resource constraints and consider scaling down non-critical services.
+   
+10. Document the incident, including the time, affected container, root cause, resolution and follow-up actions.
+
+**B. Container Down**
+
+1. Check container status:
+
+   `docker compose ps'
+
+2. Review the affected container's logs:
+
+   `docker logs <container-name> --tail 100'
+
+3. Restart the affected service:
+
+   `docker compose up -d <service>'
+
+4. If the image is corrupt or outdated, pull the latest image and recreate the service:
+
+   `docker compose pull <service> && docker compose up -d <service>'
+
+5. If the database container is affected, verify database volume integrity before attempting recovery or restarting it.
 
 
 Challenges: 
@@ -495,7 +520,7 @@ b)	Secondly, I chose CloudFormation over Terraform for Task 5. AI tends to sugge
    I would like to explore how AI-powered DevOps tools such as GitHub Copilot and AWS DevOps Guru can improve automation, monitoring, troubleshooting, and predictive incident detection in modern infrastructure.
 
    
-My Conviction:
+Reflection:
     Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
     I appreciate the opportunity and look forward to applying these skills to real-world infrastructure challenges, continuous improvement, and emerging technologies, particularly AI-driven DevOps.
   	 
@@ -536,7 +561,7 @@ The following screenshot shows the Colima VM configuration and the allocated res
 
 Successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
 
-Hopefully,this project demonstrates my ability to provision infrastructure, automate deployments, implement monitoring, troubleshoot technical issues and apply security best practices across the delivery lifecycle.
+This project demonstrates my ability to provision infrastructure, automate deployments, implement monitoring, troubleshoot technical issues and apply security best practices across the delivery lifecycle.
 
 The implementation reflects DevOps skills and hands-on, automation-driven approach to building reliable, secure and maintainable infrastructure.
 
