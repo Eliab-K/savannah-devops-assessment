@@ -277,7 +277,9 @@ I had to restructure the networking section, add parameters and resolve the depe
 
 
 
-## Task 6: CI/CD Pipeline
+## Task 6: 
+
+CI/CD Pipeline
 
 I implemented a GitHub Actions workflow to automate application deployment to my AWS EC2 instance.
 
