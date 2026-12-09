@@ -453,21 +453,21 @@ REPORT SUMMARY:
 
      I Used AI as an assist to ensure everything runs good with no exposed parameters that may cause security breaches. This is in line with DevOps best practices.
 
-a)	Task 1: Flask and PostgreSQL scaffold, schema boilerplate.
+   a)	Task 1: Flask and PostgreSQL scaffold, schema boilerplate.
 
-b)	Task 2: Dockerfile structure.
+   b)	Task 2: Dockerfile structure.
 
-c)	Task 3: User data script draft.
+   c)	Task 3: User data script draft.
 
-d)	Task 4: AWS CLI pre-signed URL syntax.
+   d)	Task 4: AWS CLI pre-signed URL syntax.
 
-e)	Task 5: CloudFormation template skeleton.
+   e)	Task 5: CloudFormation template skeleton.
 
-f)	Task 6: GitHub Actions pipeline YAML draft.
+   f)	Task 6: GitHub Actions pipeline YAML draft.
 
-g)	Task 7: Prometheus scrape config, Grafana alert PromQL query.
+   g)	Task 7: Prometheus scrape config, Grafana alert PromQL query.
 
-h) BONUS TASK: Attached below at the end of documentation.
+   h) BONUS TASK: Attached below at the end of documentation.
 
 2)	Tools used:
 
