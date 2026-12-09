@@ -59,9 +59,6 @@ This image below confirms the web server is live and running:
 Browser open at http://16.192.109.188 showing the landing page
 Check it:
 
-cp .env.example .env     # set POSTGRES_PASSWORD
-docker compose up -d --build
-curl localhost:8000/health
 
 Both containers report healthy, and a note created through the API is stored in Postgres and read back.
 
