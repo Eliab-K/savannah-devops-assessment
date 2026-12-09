@@ -22,7 +22,7 @@ This repo holds my submission. Each task below says what I built, how it can be 
 | 5 | Infrastructure as code | Complete |
 | 6 | CI/CD pipeline | Complete |
 | 7 | SRE: monitoring and alerting | Complete |
-| Bonus | KVM / hypervisor | Not attempted |
+| Bonus | KVM / hypervisor | Complete |
 
 **Total time spent:** 8 hours
 
