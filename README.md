@@ -502,19 +502,14 @@ My Conviction:
 
 ## BONUS TASK:
 
-Linux virtualization and hypervisor
+Linux Virtualization and Hypervisor
 
-**Built the following:** 
+1. Implementation
 
-A Linux virtual machine on my Mac using Colima, which runs the VM on Apple's Virtualization.framework hypervisor (--vm-type vz). 
+I created and configured a Linux virtual machine on my Apple Silicon Mac using Colima, with Apple's Virtualization.framework (vz) as the underlying hypervisor.
 
-KVM needs a Linux host, and my Apple-silicon Mac is not one.
+I selected this approach because KVM is a Linux kernel-based virtualization technology and is not available as a native hypervisor on macOS.
 
-I used the hypervisor available on my machine, as the task allows.
-
-**Resource allocation:**
-
-2 CPUs and 2 GiB of memory, with a 10 GiB disk as reported by `colima list'. Created with:
 
 **SSH access:** 
 
