@@ -154,13 +154,21 @@ The Task 3 files pushed to GitHub:
 Summary for Task 3:
 
 Item	Value
+
 Instance name	savannah-web-server
+
 Instance type	t3.micro (2 vCPU)
+
 Operating system	Amazon Linux 2023
+
 Availability zone	eu-north-1b
+
 Static IP	Elastic IP 16.192.109.188, associated with the instance
+
 Security group	savannah-web-sg
+
 SSH key pair	savannah-devops-key
+
 Status checks	3/3 passed
 
 
