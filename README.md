@@ -236,7 +236,7 @@ a)	I wrote the bucket policy and IAM role trust document myself but AI assisted 
 
 Infrastructure as code:
 
- I used AWS CloudFormation to define and deploy the Infrastructure as Code. I believe Its therefore more cost effective than Terraform as unused resources are automatically rolled back and sometimes discarded, thereby saving on long run costs.
+I selected AWS CloudFormation because it is natively integrated with AWS, provides managed stack deployment and rollback capabilities, and eliminates the need to maintain a separate Terraform state file for this project.
 
 Template Provisions:
 
