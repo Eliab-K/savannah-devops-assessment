@@ -496,6 +496,7 @@ b)	Secondly, I chose CloudFormation over Terraform for Task 5. AI tends to sugge
 6)	 One part I would struggle to fully defend:
 
    I would like to explore how AI-powered DevOps tools such as GitHub Copilot and AWS DevOps Guru can improve automation, monitoring, troubleshooting, and predictive incident detection in modern infrastructure.
+
    
 My Conviction:
     Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
