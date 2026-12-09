@@ -24,10 +24,16 @@ This repo holds my submission. Each task below says what I built, how it can be 
 **Total time spent:** 8 hours
 
 
-## Task 1: Version control integration
+## Task 1:
+
+Version control integration:
+
 a)	Created Git repository for a simple web application. 
+
 b)	I Built the application with Python (Flask) backed by a PostgreSQL database. 
+
 c)	The Application exposes a basic REST API with a few end points. This enabled me to demonstrate a real service with real data.
+
 d)	I then pushed the repository to GitHub for more organized tracking. 
 
 
