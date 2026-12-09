@@ -1,4 +1,4 @@
-# DevOps Engineer Take-Home Assessment: Savannah Informatics
+# DevOps Engineer Take-Home Assessment: Savannah Informatics.
 
 **Candidate:** Eliab Kisienya Kuta
 
