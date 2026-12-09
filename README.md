@@ -31,8 +31,8 @@ c)	The Application exposes a basic REST API with a few end points. This enabled 
 d)	I then pushed the repository to GitHub for more organized tracking. 
 
 
-**Evidence**
 
+Check out Git Commit history below
 ![GitHub repository with the project files and commit history](docs/screenshots/task1-github-repo.png)
 
 Repo linked to GitHub.
@@ -46,7 +46,7 @@ AI Use:
      I used AI to Scaffold the Flask application and also the initial database schema before designing what will fit my need and give me solutions.
 
 
-## Task 2: Containerization with Docker
+Task 2: Containerization with Docker
 a)	I used Python base image to write Dockerfile for the Flask Application.
 b)	The container exposes port 5000.
 c)	I used Docker Compose to wire the web application and PostgreSQL together.
@@ -58,14 +58,14 @@ This image below confirms the web server is live and running:
 
 Browser open at http://16.192.109.188 showing the landing page
 Check it:
-```bash
+
 cp .env.example .env     # set POSTGRES_PASSWORD
 docker compose up -d --build
 curl localhost:8000/health
-```
+
 Both containers report healthy, and a note created through the API is stored in Postgres and read back.
 
-**Evidence**
+Attached below is docker Compose:
 
 ![docker-compose.yml](docs/screenshots/task2-compose-file.png)
 
@@ -81,16 +81,16 @@ GitHub Link to task 2: github.com/Eliab-K/savannah-devops-assessment
 
 Challenges:
 
-      This one honestly ran smoothly but lets say frequent changes in my laptop IP slowing me down a minute.
+  This one honestly ran smoothly but lets say frequent changes between my laptop IP and Wifi slowing me down a minute.
 
 AI Use:
 
 a)	AI provided the initial Python base image to write Dockerfile for the Flask Application.
 
 
-## Task 3: Cloud infrastructure
-    I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
+Task 3: Cloud infrastructure
 
+ I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
  The instance was configured with:
 
 a)	An elastic IP for static public address.
@@ -101,7 +101,7 @@ c)	Configured and enabled Nginx service.
 EC2 Instances as shown below:
 
 
-**Evidence**
+Attached is EC2 Running instance:
 
 The instance, running with 3/3 status checks:
 
@@ -115,15 +115,15 @@ Security group rules (SSH from my IP only, HTTP from anywhere, default outbound)
 
 ![Security group inbound and outbound rules](docs/screenshots/task3-security-group-rules.png)
 
-The security groups in the account (the default one and `savannah-web-sg`):
+The security groups in the account (the default one and savannah-web-sg):
 
 ![Security groups list](docs/screenshots/task3-security-groups-list.png)
 
-The landing page served by Nginx. The `Â·` is the encoding glitch described below:
+The landing page served by Nginx described below:
 
 ![Custom landing page served from the Elastic IP](docs/screenshots/task3-landing-page.png)
 
-Checking the host firewall: `firewalld` is not installed on the instance (see the known gap below):
+Checking the host firewall:
 
 ![firewall-cmd not found on the instance](docs/screenshots/task3-firewalld-check.png)
 
@@ -153,7 +153,7 @@ AI Usage:
 Minimal, just to confirm everything looks good with no errors but also to ensure best practices are applied throughout all cloud integrations.
 
 
-## Task 4: Cloud storage
+Task 4: Cloud storage:
 Cloud Storage and Networking. 
 I used Amazon S3 on AWS for cloud storage.
 
@@ -167,16 +167,15 @@ e)	Retrieve the file using a pre-signed URL to demonstrate controlled access tha
 S3 Bucket creation and private retrieval Successfully completed as shown below:
 
 
-**Evidence**
-
+S3 Bucket creation and private retrieval Successfully completed as shown below:
 ![S3 bucket with the uploaded object](docs/screenshots/task4-s3-bucket.png)
 
+File Successfully retrieved using pre-signed URL to demonstrate controlled access that’s private as shown below:
 ![CLI upload, download and cat of the file from the EC2 instance](docs/screenshots/task4-cli-upload-download.png)
 
 ![Object properties in the S3 console](docs/screenshots/task4-s3-object.png)
 
 The Task 4 files pushed to GitHub:
-
 ![Task 4 pushed to GitHub](docs/screenshots/task4-git-push.png)
 
 
