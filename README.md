@@ -531,5 +531,7 @@ The following screenshot shows the Colima VM configuration and the allocated res
 ![Hypervisor and resource allocation](docs/screenshots/bonus-hypervisor.png)
 
 Best,
+
 Eng. Eliab Kisienya Kuta
+
 For DevOps Engineer.
