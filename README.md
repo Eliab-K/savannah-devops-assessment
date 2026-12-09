@@ -335,7 +335,6 @@ Challenges:
 
 a)	No major challenge but extra caution should be taken to avoid repetitive failures due to systematic procedures set to ensure pipeline is robust, secure and reliable. This included modifications of several roles and policies to ensure everything runs well.
 
-AI Usage:
 
 a)	**AI Usage:**
 
@@ -413,7 +412,6 @@ Notification to be forwarded to my email.
 ![Email contact point (not yet attached to the notification policy)](docs/screenshots/task7-contact-point.png)
 
 
-I set up the following Incident Response Procedures.
 
 ### Incident Response Procedures
 
@@ -472,6 +470,7 @@ a)	I decided on what to monitor and integrated what thresholds made sense, but A
 I set up the following Incidence Response Procedures.
 
 REPORT SUMMARY:
+
 1)	AI Reflection.
 
      I Used AI as an assist to ensure everything runs good with no exposed parameters that may cause security breaches. This is in line with DevOps best practices.
@@ -561,11 +560,11 @@ The following screenshot shows the Colima VM configuration and the allocated res
 
 ## CONCLUSION
 
-Successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
+I Successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
 
 This project demonstrates my ability to provision infrastructure, automate deployments, implement monitoring, troubleshoot technical issues and apply security best practices across the delivery lifecycle.
 
-The implementation reflects DevOps skills and hands-on, automation-driven approach to building reliable, secure and maintainable infrastructure.
+The implementation reflects my DevOps skills and hands-on, automation-driven approach to building reliable, secure and maintainable infrastructure.
 
 
 Best,
