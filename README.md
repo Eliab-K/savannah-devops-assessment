@@ -251,8 +251,6 @@ d)	EC2 instance referencing the security group and the subnet.
 e)	Elastic IP associated with the instance.
 
 
-I opted for cloud formation since it automatically rolls back unused resources meaning its better in Savings.
-
 
 CloudFormation stack status and out put:
 
