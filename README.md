@@ -62,16 +62,17 @@ Check it:
 
 Both containers report healthy, and a note created through the API is stored in Postgres and read back.
 
-Attached below is docker Compose:
+Attached below is docker Compose.yml:
 
 ![docker-compose.yml](docs/screenshots/task2-compose-file.png)
 
+Docker compose ps:
 ![docker compose ps: both containers healthy](docs/screenshots/task2-compose-ps.png)
 
+Container logs:
 ![Container logs showing Gunicorn and the health checks returning 200](docs/screenshots/task2-compose-logs.png)
 
-The app answering on `localhost:8000` (run on my Mac):
-
+The app answering on localhost:8000 (run on my Mac):
 ![App response on localhost:8000](docs/screenshots/task2-localhost-response.png)
 
 GitHub Link to task 2: github.com/Eliab-K/savannah-devops-assessment 
@@ -85,7 +86,7 @@ AI Use:
 a)	AI provided the initial Python base image to write Dockerfile for the Flask Application.
 
 
-Task 3: Cloud infrastructure
+Task 3: Cloud infrastructure:
 
  I deployed an EC2 instance on AWS IN eu-north-1 (Stockholm) running Amazon Linux 2023.
  The instance was configured with:
@@ -93,9 +94,6 @@ Task 3: Cloud infrastructure
 a)	An elastic IP for static public address.
 b)	A security group allowing SSH (Port 22) from my IP. HTTP (port 80).
 c)	Configured and enabled Nginx service.
-
-
-EC2 Instances as shown below:
 
 
 Attached is EC2 Running instance:
