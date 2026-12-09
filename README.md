@@ -524,7 +524,7 @@ The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
 
 
 
-Hypervisor and Resource Allocation Evidence:
+3.**Hypervisor and Resource Allocation Evidence:**
 
 The following screenshot shows the Colima VM configuration and the allocated resources.
 
