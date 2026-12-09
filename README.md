@@ -523,10 +523,6 @@ The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
 ![SSH session into the bonus VM](docs/screenshots/bonus-ssh-session.png)
 
 
-**Limitation for Mac Silicon Users:** 
-
-This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
-
 
 Hypervisor and Resource Allocation Evidence:
 
