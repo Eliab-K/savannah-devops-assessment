@@ -187,7 +187,8 @@ AI Usage:
 Minimal, just to confirm everything looks good with no errors but also to ensure best practices are applied throughout all cloud integrations.
 
 
-Task 4: 
+
+## Task 4:
 
 
 Cloud Storage and Networking. 
