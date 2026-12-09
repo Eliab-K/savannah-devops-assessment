@@ -231,7 +231,8 @@ AI Usage:
 a)	I wrote the bucket policy and IAM role trust document myself but AI assisted with CLI Syntax for generating pre-signed URLs. 
 
 
-Task 5:
+
+## Task 5:
 
 Infrastructure as code:
 
