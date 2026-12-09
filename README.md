@@ -13,6 +13,7 @@ Overview:
 
 This repo holds my submission. Each task below says what I built, how it can be checked, the problems I hit, where I used AI, and the gaps I know about.
 
+
 | Task | Topic | Status |
 |------|-------|--------|
 | 1 | Version control integration | Complete |
@@ -41,10 +42,12 @@ d)	I then pushed the repository to GitHub for more organized tracking.
 
 
 
-Check out Git Commit history below
+Check out Git Commit history below:
+
 ![GitHub repository with the project files and commit history](docs/screenshots/task1-github-repo.png)
 
 Repo linked to GitHub.
+
 ![git remote -v showing the GitHub origin](docs/screenshots/task1-git-remote.png)
 
 Challenges:
@@ -84,12 +87,15 @@ Attached below is docker Compose.yml:
 ![docker-compose.yml](docs/screenshots/task2-compose-file.png)
 
 Docker compose ps:
+
 ![docker compose ps: both containers healthy](docs/screenshots/task2-compose-ps.png)
 
 Container logs:
+
 ![Container logs showing Gunicorn and the health checks returning 200](docs/screenshots/task2-compose-logs.png)
 
 The app answering on localhost:8000 (run on my Mac):
+
 ![App response on localhost:8000](docs/screenshots/task2-localhost-response.png)
 
 GitHub Link to task 2: github.com/Eliab-K/savannah-devops-assessment 
@@ -109,7 +115,9 @@ Task 3: Cloud infrastructure:
  The instance was configured with:
 
 a)	An elastic IP for static public address.
+
 b)	A security group allowing SSH (Port 22) from my IP. HTTP (port 80).
+
 c)	Configured and enabled Nginx service.
 
 
@@ -174,21 +182,28 @@ Cloud Storage and Networking.
 I used Amazon S3 on AWS for cloud storage.
 
 a)	Created an S3 bucket with versioning enabled.
+
 b)	Blocked all public access.
+
 c)	Created a bucket policy granting read access to the EC2 instance’s IAM  role only, thereby making good use of Principle of least privilege.
+
 d)	Uploaded a file to it using AWS CLI.
+
 e)	Retrieve the file using a pre-signed URL to demonstrate controlled access that’s private.
 
 
 S3 Bucket creation and private retrieval Successfully completed as shown below:
+
 ![S3 bucket with the uploaded object](docs/screenshots/task4-s3-bucket.png)
 
 File Successfully retrieved using pre-signed URL to demonstrate controlled access that’s private as shown below:
+
 ![CLI upload, download and cat of the file from the EC2 instance](docs/screenshots/task4-cli-upload-download.png)
 
 ![Object properties in the S3 console](docs/screenshots/task4-s3-object.png)
 
 The Task 4 files pushed to GitHub:
+
 ![Task 4 pushed to GitHub](docs/screenshots/task4-git-push.png)
 
 
@@ -197,18 +212,26 @@ Challenges:
 a)	Challenge in getting the IAM role trust relationship. Modifying policies and roles took longer than expected since set up included 3rd party tools and I needed a robust secure Storage and Networking system that meets DevOps Best Practices.
 
 AI Usage:
+
 a)	I wrote the bucket policy and IAM role trust document myself but AI assisted with CLI Syntax for generating pre-signed URLs. 
 
 
-Task 5: Infrastructure as code
+Task 5:
+
+Infrastructure as code:
+
  I used AWS CloudFormation to define and deploy the Infrastructure as Code. I believe Its therefore more cost effective than Terraform as unused resources are automatically rolled back and sometimes discarded, thereby saving on long run costs.
 
 Template Provisions:
 
 a)	VPC with Public and Private subnets across 2 Availability Zones.
+
 b)	An Internet Gateway and Route Table.
+
 c)	A Security Group with the same rules as Task 3.
+
 d)	EC2 instance referencing the security group and the subnet.
+
 e)	Elastic IP associated with the instance.
 
 
@@ -216,32 +239,43 @@ I opted for cloud formation since it automatically rolls back unused resources m
 
 
 CloudFormation stack status and out put:
+
 ![CloudFormation stack status and outputs](docs/screenshots/task5-stack-outputs.png)
 
 Instance created by the stack:
+
 ![Instance created by the stack, running](docs/screenshots/task5-instance-running.png)
 
 The Task 5 template pushed to GitHub:
+
 ![Task 5 pushed to GitHub](docs/screenshots/task5-git-push.png)
 
 Challenges:
+
 No major challenge but Access Key and Access tokens need to be handled carefully and stored in Secrets manager to ensure best practices and security of our infrastructure. Required so that I could use CLI to deploy the AWS resources using Cloud formation.
 
 
- AI Usage: 
+AI Usage: 
+ 
 I had to restructure the networking section, add parameters and resolve the dependencies as AI only Provided the initial template skeleton.
 
 
 Task 6: CI/CD pipeline
+
 I set up GitHub Actions pipeline.
 
 a)	It Runs On every Push to main.
+
 b)	It builds the Docker Image and runs the test suite.
+
 c)	Pushes the image to Amazon ECR.
+
 d)	SSHs into the EC2 instance and pulls the latest image, stopping and restarting the container via Docker Compose.
 
 Best practices:
+
 a)	Artifact are stored on S3 with versioning enabled.
+
 b)	Secrets (SSH keys, AWS Credentials) are stored in GitHub Action secrets- Not stored in the repository.
 
 
@@ -252,24 +286,30 @@ Secrets and variables safely stored in secrets..as shown below:
 Best Practices:
 
 Secrets are stored as GitHub Actions secrets (names only are visible):
+
 ![GitHub Actions secrets](docs/screenshots/task6-github-secrets.png)
 
 The workflow file:
+
 ![deploy.yml](docs/screenshots/task6-deploy-workflow.png)
 
-A successful run (#7):
+A successful Pipeline run:
 ![Successful pipeline run](docs/screenshots/task6-pipeline-success.png)
 
 Docker on the instance, and the stack started by the pipeline:
+
 ![Docker running on the EC2 instance](docs/screenshots/task6-docker-on-instance.png)
 
 docker compose up:
+
 ![docker compose up result](docs/screenshots/task6-compose-up.png)
 
 Docker compose ps on the instance:
+
 ![docker compose ps on the instance](docs/screenshots/task6-compose-ps.png)
 
 Same check, larger view:
+
 ![docker compose ps on the instance, larger view](docs/screenshots/task6-compose-ps-large.png)
 
 The deployed app answering on the instance (this needed port 8000 opened in the security group):
@@ -281,15 +321,22 @@ Challenges:
 a)	No major challenge but extra caution should be taken to avoid repetitive failures due to systematic procedures set to ensure pipeline is robust, secure and reliable. This included modifications of several roles and policies to ensure everything runs well.
 
 AI Usage:
+
 a)	I wrote the deployment step but used AI to scp...to copy files directly, which I replaced with an ECR pull approach that’s cleaner without requiring me to copy credentials to the instance directly.
 
 
-## Task 7: SRE, monitoring and alerting
+## Task 7:
+
+SRE, monitoring and alerting:
+
 I deployed Prometheus and Grafana as containers within the same Docker Compose stack, alongside cAdvisor for container-level metrics collection.
 
 a)	Prometheus scrapes cAdvisor every 15 sec.
+
 b)	Grafana is configured with Prometheus as its data source.
+
 c)	I imported cAdvisor dashboard which provides CPU.memory,network and container info panels out of the box.
+
 d)	I created custom alert rile in Grafana: Linked it to my private email, Kaykutah24@gmail.com. It alerts me when any container’s CPU usage exceeds 80% for more than 2 minutes, evaluated every 1 minute.
 
 5 Containers looking healthy and good.
@@ -305,17 +352,21 @@ The stack starting, with the monitoring images pulled and built:
 
 
 Prometheus targets: cAdvisor and Prometheus both up:
+
 ![Prometheus targets: cAdvisor and Prometheus both UP](docs/screenshots/task7-prometheus-targets.png)
 
 Grafana reachable on port 3000:
+
 ![Grafana reachable on port 3000](docs/screenshots/task7-grafana-login.png)
 
 Grafana data source pointing at prometheus:
+
 ![Grafana data source pointing at Prometheus](docs/screenshots/task7-grafana-datasource.png)
 
 The data source test:
 
-Frafana successfully queried the prometheus API:
+Grafana successfully queried the prometheus API:
+
 ![Grafana: successfully queried the Prometheus API](docs/screenshots/task7-prometheus-query-ok.png)
 
 Importing the cAdvisor dashboard:
@@ -341,6 +392,7 @@ C) Alerting:
 ![Alert rule preview: all containers normal](docs/screenshots/task7-alert-preview.png)
 
 Notification to be forwarded to my email.
+
 ![Email contact point (not yet attached to the notification policy)](docs/screenshots/task7-contact-point.png)
 
 
@@ -367,9 +419,11 @@ b)	Container Down
 
 
 Challenges: 
+
 a)	Prometheus configuration required matching the job name exactly to what cAdvisor exposes. A mismatch meant metrics are collected but dashboard panels show no data.
 
 AI Usage:
+
 a)	I decided on what to monitor and integrated what thresholds made sense, but AI helped in drafting the Prometheus scrape configs block and Grafana alert rule PromQL query.
 
 
