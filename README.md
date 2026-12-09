@@ -477,26 +477,39 @@ My Conviction:
     Overall, this assessment has been a valuable learning experience, allowing me to apply my DevOps skills in a practical environment while identifying areas for further growth.
     I appreciate the opportunity and look forward to applying these skills to real-world infrastructure challenges, continuous improvement, and emerging technologies, particularly AI-driven DevOps.
   	 
-Best,
-Eng. Eliab Kisienya Kuta
-For DevOps Engineer.
 
 
-## Bonus: Linux virtualization and hypervisor
-**Built:** A Linux virtual machine on my Mac using Colima, which runs the VM on Apple's Virtualization.framework hypervisor (`--vm-type vz`). KVM needs a Linux host, and my Apple-silicon Mac is not one, so I used the hypervisor available on my machine, as the task allows.
+## BONUS TASK:
 
-**Resource allocation:** 2 CPUs and 2 GiB of memory, with a 10 GiB disk as reported by `colima list`. Created with:
+Linux virtualization and hypervisor
 
-```bash
-colima start bonus --cpu 2 --memory 2 --disk 10 --vm-type vz --runtime none
-```
+**Built:** 
 
-**SSH access:** I logged in with the standard `ssh` client, using the SSH configuration Colima generates for the VM. The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
+A Linux virtual machine on my Mac using Colima, which runs the VM on Apple's Virtualization.framework hypervisor (--vm-type vz). 
+
+KVM needs a Linux host, and my Apple-silicon Mac is not one.
+
+I used the hypervisor available on my machine, as the task allows.
+
+**Resource allocation:**
+
+2 CPUs and 2 GiB of memory, with a 10 GiB disk as reported by `colima list'. Created with:
+
+**SSH access:** 
+
+I logged in with the standard 'ssh' client, using the SSH configuration Colima generates for the VM. 
+
+The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
 
 ![SSH session into the bonus VM](docs/screenshots/bonus-ssh-session.png)
 
-**AI use:** Claude gave me the commands. I ran them and captured the screenshot.
 
-**Limitation:** This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
+**Limitation for Mac Silicon Users:** 
+
+This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
 
 ![Hypervisor and resource allocation](docs/screenshots/bonus-hypervisor.png)
+
+Best,
+Eng. Eliab Kisienya Kuta
+For DevOps Engineer.
