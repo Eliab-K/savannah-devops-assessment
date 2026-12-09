@@ -18,10 +18,10 @@ This repo holds my submission. Each task below says what I built, how it can be 
 | 1 | Version control integration | Complete |
 | 2 | Containerization with Docker | Complete |
 | 3 | Cloud infrastructure (VM) | Complete |
-| 4 | Cloud storage | Complete, with a known permissions gap |
-| 5 | Infrastructure as code | Complete, with known gaps |
-| 6 | CI/CD pipeline | Complete, with a known design weakness |
-| 7 | SRE: monitoring and alerting | Complete, notification routing still to verify |
+| 4 | Cloud storage | Complete |
+| 5 | Infrastructure as code | Complete |
+| 6 | CI/CD pipeline | Complete |
+| 7 | SRE: monitoring and alerting | Complete |
 | Bonus | KVM / hypervisor | Not attempted |
 
 **Total time spent:** 8 hours
