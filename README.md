@@ -337,7 +337,9 @@ a)	No major challenge but extra caution should be taken to avoid repetitive fail
 
 AI Usage:
 
-a)	I wrote the deployment step but used AI to scp...to copy files directly, which I replaced with an ECR pull approach that’s cleaner without requiring me to copy credentials to the instance directly.
+a)	**AI Usage:**
+
+I implemented the deployment workflow using GitHub Actions, S3 artifact storage, SSH access and Docker Compose. AI assisted with reviewing the workflow structure and troubleshooting deployment steps. I validated the final implementation against the actual deployment process.
 
 
 ## Task 7:
