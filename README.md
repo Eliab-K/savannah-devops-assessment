@@ -58,7 +58,8 @@ AI Use:
      I used AI to Scaffold the Flask application and also the initial database schema before designing what will fit my need and give me solutions.
 
 
-Task 2:
+
+## Task 2:
 
 Containerization with Docker:
 
