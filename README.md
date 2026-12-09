@@ -98,7 +98,9 @@ The app answering on localhost:8000 (run on my Mac):
 
 ![App response on localhost:8000](docs/screenshots/task2-localhost-response.png)
 
-GitHub Link to task 2: github.com/Eliab-K/savannah-devops-assessment 
+GitHub Link to task 2: 
+
+github.com/Eliab-K/savannah-devops-assessment 
 
 Challenges:
 
