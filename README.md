@@ -295,14 +295,10 @@ The pipeline:
 **Security considerations:**
 
 a) AWS credentials and SSH keys are stored in GitHub Actions secrets.
+
 b) Deployment artifacts are stored in S3.
+
 c) Credentials are not hardcoded in the repository.
-
-Best practices:
-
-a)	Artifact are stored on S3 with versioning enabled.
-
-b)	Secrets (SSH keys, AWS Credentials) are stored in GitHub Action secrets- Not stored in the repository.
 
 
 
