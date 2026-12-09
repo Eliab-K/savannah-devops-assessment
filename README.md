@@ -277,19 +277,24 @@ I had to restructure the networking section, add parameters and resolve the depe
 
 
 
-## Task 6:
+## Task 6: CI/CD Pipeline
 
-CI/CD pipeline
+I implemented a GitHub Actions workflow to automate application deployment to my AWS EC2 instance.
 
-I set up GitHub Actions pipeline.
+The pipeline:
 
-a)	It Runs On every Push to main.
+1. Triggers on pushes to the main branch.
+2. Checks out the latest repository code.
+3. Configures AWS credentials using GitHub Actions secrets.
+4. Packages and uploads the deployment artifact to Amazon S3.
+5. Connects to the EC2 instance through SSH.
+6. Updates the application code and deploys the application using Docker Compose.
 
-b)	It builds the Docker Image and runs the test suite.
+**Security considerations:**
 
-c)	Pushes the image to Amazon ECR.
-
-d)	SSHs into the EC2 instance and pulls the latest image, stopping and restarting the container via Docker Compose.
+a) AWS credentials and SSH keys are stored in GitHub Actions secrets.
+b) Deployment artifacts are stored in S3.
+c) Credentials are not hardcoded in the repository.
 
 Best practices:
 
@@ -299,12 +304,7 @@ b)	Secrets (SSH keys, AWS Credentials) are stored in GitHub Action secrets- Not 
 
 
 
-Secrets and variables safely stored in secrets..as shown below:
-
-
-Best Practices:
-
-Secrets are stored as GitHub Actions secrets (names only are visible):
+Secrets are stored as GitHub Actions secrets as shown below:
 
 ![GitHub Actions secrets](docs/screenshots/task6-github-secrets.png)
 
