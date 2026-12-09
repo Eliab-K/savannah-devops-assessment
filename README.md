@@ -58,6 +58,7 @@ This image below confirms the web server is live and running:
 
 Browser open at http://16.192.109.188 showing the landing page 
 
+![Custom landing page served from the Elastic IP](docs/screenshots/task3-landing-page.png)
 
 Both containers report healthy, and a note created through the API is stored in Postgres and read back.
 
