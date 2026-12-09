@@ -353,7 +353,7 @@ b)	Grafana is configured with Prometheus as its data source.
 
 c)	I imported cAdvisor dashboard which provides CPU.memory,network and container info panels out of the box.
 
-d)	I created custom alert rile in Grafana: Linked it to my private email, Kaykutah24@gmail.com. It alerts me when any container’s CPU usage exceeds 80% for more than 2 minutes, evaluated every 1 minute.
+d)	I created custom alert rule in Grafana: Linked it to my private email, Kaykutah24@gmail.com. It alerts me when any container’s CPU usage exceeds 80% for more than 2 minutes, evaluated every 1 minute.
 
 5 Containers looking healthy and good.
 
