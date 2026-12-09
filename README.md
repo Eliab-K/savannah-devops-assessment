@@ -481,3 +481,20 @@ Best,
 Eng. Eliab Kisienya Kuta
 For DevOps Engineer.
 
+
+## Bonus: Linux virtualization and hypervisor
+**Built:** A Linux virtual machine on my Mac using Colima, which runs the VM on Apple's Virtualization.framework hypervisor (`--vm-type vz`). KVM needs a Linux host, and my Apple-silicon Mac is not one, so I used the hypervisor available on my machine, as the task allows.
+
+**Resource allocation:** 2 CPUs and 2 GiB of memory, with a 10 GiB disk as reported by `colima list`. Created with:
+
+```bash
+colima start bonus --cpu 2 --memory 2 --disk 10 --vm-type vz --runtime none
+```
+
+**SSH access:** I logged in with the standard `ssh` client, using the SSH configuration Colima generates for the VM. The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
+
+![SSH session into the bonus VM](docs/screenshots/bonus-ssh-session.png)
+
+**AI use:** Claude gave me the commands. I ran them and captured the screenshot.
+
+**Limitation:** This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
