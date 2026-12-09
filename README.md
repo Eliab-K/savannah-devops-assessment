@@ -527,6 +527,11 @@ The screenshot shows the Ubuntu 24.04 OS, 2 CPUs and the memory the VM received:
 
 This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
 
+
+Hypervisor and Resource Allocation Evidence:
+
+The following screenshot shows the Colima VM configuration and the allocated resources.
+
 ![Hypervisor and resource allocation](docs/screenshots/bonus-hypervisor.png)
 
 Best,
