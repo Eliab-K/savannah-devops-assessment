@@ -532,8 +532,18 @@ The following screenshot shows the Colima VM configuration and the allocated res
 
 ![Hypervisor and resource allocation](docs/screenshots/bonus-hypervisor.png)
 
+
+## CONCLUSION
+
+Successfully implemented and validated a practical DevOps environment integrating Python, PostgreSQL, Docker, AWS infrastructure, CloudFormation, GitHub Actions CI/CD, Prometheus, Grafana and Linux virtualization.
+
+Hopefully,this project demonstrates my ability to provision infrastructure, automate deployments, implement monitoring, troubleshoot technical issues and apply security best practices across the delivery lifecycle.
+
+The implementation reflects DevOps skills and hands-on, automation-driven approach to building reliable, secure and maintainable infrastructure.
+
+
 Best,
 
-Eng. Eliab Kisienya Kuta
+**Eng. Eliab Kisienya Kuta**  
 
-For DevOps Engineer.
+DevOps Engineer Candidate
