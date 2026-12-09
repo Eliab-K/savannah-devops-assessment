@@ -544,6 +544,6 @@ The implementation reflects DevOps skills and hands-on, automation-driven approa
 
 Best,
 
-**Eng. Eliab Kisienya Kuta**  
+**Eng. Eliab Kisienya Kuta.**  
 
-DevOps Engineer Candidate
+DevOps Engineer Candidate.
