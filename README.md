@@ -498,3 +498,5 @@ colima start bonus --cpu 2 --memory 2 --disk 10 --vm-type vz --runtime none
 **AI use:** Claude gave me the commands. I ran them and captured the screenshot.
 
 **Limitation:** This is not KVM. It is the Apple hypervisor, because KVM needs a Linux host.
+
+![Hypervisor and resource allocation](docs/screenshots/bonus-hypervisor.png)
