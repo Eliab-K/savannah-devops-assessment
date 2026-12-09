@@ -485,7 +485,7 @@ My Conviction:
 
 Linux virtualization and hypervisor
 
-**Built:** 
+**Built the following:** 
 
 A Linux virtual machine on my Mac using Colima, which runs the VM on Apple's Virtualization.framework hypervisor (--vm-type vz). 
 
