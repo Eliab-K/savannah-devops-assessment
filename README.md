@@ -448,6 +448,8 @@ f)	Task 6: GitHub Actions pipeline YAML draft.
 
 g)	Task 7: Prometheus scrape config, Grafana alert PromQL query.
 
+h) BONUS TASK: Attached below at the end of documentation.
+
 2)	Tools used:
 
 a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastructure guidance.
