@@ -381,16 +381,23 @@ REPORT SUMMARY:
      I Used AI as an assist to ensure everything runs good with no exposed parameters that may cause security breaches. This is in line with DevOps best practices.
 
 a)	Task 1: Flask and PostgreSQL scaffold, schema boilerplate.
+
 b)	Task 2: Dockerfile structure.
+
 c)	Task 3: User data script draft.
+
 d)	Task 4: AWS CLI pre-signed URL syntax.
+
 e)	Task 5: CloudFormation template skeleton.
+
 f)	Task 6: GitHub Actions pipeline YAML draft.
+
 g)	Task 7: Prometheus scrape config, Grafana alert PromQL query.
 
 2)	Tools used:
 
 a)	I used the AWS assistant (Amazon Q) in the AWS Console for real-time infrastructure guidance.
+
 b)	Claude for code scaffolding.
 
 3)	One example where AI improved my work:
