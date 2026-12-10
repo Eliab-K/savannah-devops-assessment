@@ -52,7 +52,7 @@ Repo linked to GitHub.
 
 Challenges:
 
-   I didn’t encounter any challenges at this point but one needs to be keen not to hardcode sensitive information such as passwords, API keys, access credentials, and other secrets in application code or configuration files. These should instead be managed securely using environment variables, GitHub Actions Secrets, and appropriate IAM permissions.
+   I didn’t encounter any challenges at this point but one needs to be keen not to hardcode sensitive information such as passwords, API keys, access credentials and other secrets in application code or configuration files. These should instead be managed securely using environment variables, GitHub Actions Secrets and appropriate IAM permissions.
 
 AI Use:
      I used AI to Scaffold the Flask application and also the initial database schema before designing what will fit my need and give me solutions.
@@ -81,7 +81,7 @@ Browser open at http://16.192.109.188 showing the landing page
 
 ![Custom landing page served from the Elastic IP](docs/screenshots/task3-landing-page.png)
 
-Both containers report healthy, and a note created through the API is stored in Postgres and read back.
+Both containers report healthy and a note created through the API is stored in Postgres and read back.
 
 Attached below is docker-Compose.yml:
 
@@ -311,7 +311,7 @@ The workflow file:
 A successful Pipeline run:
 ![Successful pipeline run](docs/screenshots/task6-pipeline-success.png)
 
-Docker on the instance, and the stack started by the pipeline:
+Docker on the instance and the stack started by the pipeline:
 
 ![Docker running on the EC2 instance](docs/screenshots/task6-docker-on-instance.png)
 
