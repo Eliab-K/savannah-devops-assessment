@@ -11,7 +11,7 @@ Overview:
    Thank you for the opportunity to undertake this assessment. I approached it as a practical opportunity to demonstrate my skills in cloud infrastructure, automation, CI/CD, and DevOps practices while solving real-world technical challenges.
     I also used the exercise to learn, explore new tools, and strengthen my understanding of modern infrastructure management. I look forward to walking you through my implementation and the decisions I made along the way.
 
-This repo holds my submission. Each task below says what I built, how it can be checked, the problems I hit, where I used AI, and the gaps I know about.
+This repo holds my submission. Each task below says what I built, how it can be checked, the problems I hit, where I used AI and the gaps I know about.
 
 
 | Task | Topic | Status |
